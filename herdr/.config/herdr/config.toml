@@ -1,0 +1,41 @@
+onboarding = false
+
+[theme]
+name = "terminal"
+
+[keys]
+prefix = "ctrl+s"
+goto = "prefix+s"
+settings = "prefix+g"
+
+# workspaces
+previous_workspace = "prefix+("
+next_workspace = "prefix+)"
+switch_workspace = "prefix+shift+1..9"
+navigate_workspace_up = "k"
+navigate_workspace_down = "j"
+
+# agents
+focus_agent = "prefix+alt+1..9"
+
+# worktrees
+new_worktree = "prefix+shift+g"
+open_worktree = "prefix+shift+o"
+remove_worktree = "prefix+shift+e"
+
+[terminal]
+new_cwd = "follow"
+
+[ui]
+show_agent_labels_on_pane_borders = true
+sidebar_collapsed_mode = "hidden"
+prompt_new_tab_name = false 
+
+[ui.toast]
+delivery = "off"
+
+[ui.sidebar.spaces]
+row_gap = 1
+
+[ui.sidebar.agents]
+row_gap = 1

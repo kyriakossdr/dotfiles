@@ -1,0 +1,37 @@
+/* Monochrome color scheme based on Kitty terminal palette */
+
+/* Accent colors - grayscale spectrum */
+@define-color rosewater #e0e0e0;
+@define-color flamingo   #d0d0d0;
+@define-color pink       #c0c0c0;
+@define-color mauve      #b0b0b0;
+@define-color red        #888888;
+@define-color maroon     #777777;
+@define-color peach      #999999;
+@define-color yellow     #a0a0a0;
+@define-color green      #606060;
+@define-color teal       #707070;
+@define-color sky        #666666;
+@define-color sapphire   #4d4d4d;
+@define-color blue       #444444;
+@define-color lavender   #bfbfbf;
+
+/* Text colors */
+@define-color text       #dcdcdc;
+@define-color subtext1   #cccccc;
+@define-color subtext0   #b0b0b0;
+
+/* Overlay colors */
+@define-color overlay2   #999999;
+@define-color overlay1   #888888;
+@define-color overlay0   #777777;
+
+/* Surface colors */
+@define-color surface2   #444444;
+@define-color surface1   #2a2a2a;
+@define-color surface0   #1a1a1a;
+
+/* Base colors */
+@define-color base       #0a0a0a;
+@define-color mantle     #0a0a0a;
+@define-color crust      #0a0a0a;

@@ -1,0 +1,141 @@
+* {
+    border: none;
+    border-radius: 0;
+    font-family: "AnonymicePro Nerd Font", "Noto Sans", "Noto Color Emoji";
+    font-size: 14px;
+    min-height: 0;
+}
+
+window#waybar {
+    background-color: rgba(10, 10, 10, 0.9);
+    color: #dcdcdc;
+    transition-property: background-color;
+    transition-duration: .5s;
+}
+
+window#waybar.hidden {
+    opacity: 0.2;
+}
+
+/* Workspaces */
+#workspaces {
+    margin: 0 8px;
+}
+
+#workspaces button {
+    padding: 0 8px;
+    background-color: transparent;
+    color: #606060;
+    border-bottom: 2px solid transparent;
+}
+
+#workspaces button:hover {
+    background-color: rgba(255, 255, 255, 0.05);
+    color: #888888;
+}
+
+#workspaces button.active {
+    color: #dcdcdc;
+    border-bottom: 2px solid #bfbfbf;
+}
+
+#workspaces button.urgent {
+    color: #ffffff;
+    background-color: #444444;
+}
+
+/* Window title */
+#window {
+    margin: 0 8px;
+    padding: 0 8px;
+    color: #a0a0a0;
+    font-weight: normal;
+}
+
+/* Clock - centered like GNOME */
+#clock {
+    padding: 0 16px;
+    color: #dcdcdc;
+    font-weight: 500;
+}
+
+/* Right side modules */
+#language,
+#tray,
+#pulseaudio,
+#network,
+#cpu,
+#memory,
+#custom-reboot,
+#custom-power {
+    padding: 0 10px;
+    margin: 0 2px;
+    color: #dcdcdc;
+    background-color: rgba(26, 26, 26, 0.8);
+}
+
+#tray {
+    padding: 0 8px;
+}
+
+#tray > .passive {
+    -gtk-icon-effect: dim;
+}
+
+#tray > .needs-attention {
+    -gtk-icon-effect: highlight;
+    color: #ffffff;
+}
+
+#pulseaudio {
+    color: #b0b0b0;
+}
+
+#pulseaudio.muted {
+    color: #606060;
+}
+
+#network {
+    color: #b0b0b0;
+}
+
+#network.disconnected {
+    color: #606060;
+}
+
+#cpu {
+    color: #a0a0a0;
+}
+
+#memory {
+    color: #a0a0a0;
+}
+
+#language {
+    color: #a0a0a0;
+}
+
+#custom-reboot,
+#custom-power {
+    color: #888888;
+    font-size: 16px;
+    padding: 0 12px;
+}
+
+#custom-reboot,
+#custom-power:hover {
+    color: #ffffff;
+    background-color: rgba(68, 68, 68, 0.8);
+}
+
+/* Tooltips */
+tooltip {
+    background-color: #1a1a1a;
+    border: 1px solid #2a2a2a;
+    border-radius: 4px;
+    color: #dcdcdc;
+}
+
+tooltip label {
+    color: #dcdcdc;
+}
