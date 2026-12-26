@@ -1,15 +1,19 @@
 #
-# ~/.bashrc
+# ~/.bashrc: interactive shells only. Environment (PATH, exports) lives in ~/.bash_profile.
 #
 
 # If not running interactively, don't do anything
 [[ $- != *i* ]] && return
 
+# A session started before ~/.bash_profile was loaded lacks its environment: load it
+# (it sources this file again), then stop here so nothing runs twice.
+if [[ -z $BASH_PROFILE_LOADED ]]; then . ~/.bash_profile; return; fi
+
+# --- aliases ---
 alias bye='shutdown now'
 
 alias gs='git status'
 alias gd='git diff'
-alias gs='git status'
 alias ga='git add'
 alias gc='git commit'
 alias gcm='git commit -m'
@@ -18,8 +22,10 @@ alias gl='git log --graph --decorate'
 alias gp='git push'
 alias gpl='git pull'
 
+alias ls='ls --color=auto'
 alias l='ls -l --color=auto'
 alias ll='ls -la --color=auto'
+alias grep='grep --color=auto'
 alias c='clear'
 
 alias t='task'
@@ -31,9 +37,7 @@ alias v='nvim'
 alias z='zeditor'
 alias zed='zeditor'
 
-alias ls='ls --color=auto'
-alias grep='grep --color=auto'
-
+# --- functions ---
 tmm() {
   if command -v tmux &>/dev/null && [ -z "$TMUX" ]; then
       if tmux has-session -t MAIN 2>/dev/null; then
@@ -44,30 +48,18 @@ tmm() {
   fi
 }
 
+# --- shell options ---
+shopt -s autocd                         # type a folder name to cd into it
+bind 'set completion-ignore-case on'    # Tab ignores upper/lower case
+
+# --- history ---
+HISTSIZE=50000
+HISTFILESIZE=100000
+HISTCONTROL=ignoreboth:erasedups        # no duplicates, no lines starting with a space
+shopt -s histappend                     # panes append to the history instead of overwriting it
+
+# --- prompt ---
+starship_precmd_user_func="history -a"  # save each command right away (runs before every prompt)
 eval "$(starship init bash)"
 
-# opencode
-export PATH=/home/kyriakossdr/.opencode/bin:$PATH
-
-# pnpm
-export PNPM_HOME="/home/kyriakossdr/.local/share/pnpm"
-
-case ":$PATH:" in
-  *":$PNPM_HOME:"*) ;;
-  *) export PATH="$PNPM_HOME:$PATH" ;;
-esac
-# pnpm end
-
-. "$HOME/.local/bin/env"
-
-complete -C /usr/bin/terraform terraform
-
-/usr/bin/keychain --quiet ~/.ssh/github ~/.ssh/solodev ~/.ssh/handle ~/.ssh/ieee
-source ~/.keychain/atlas-sh
-
-# fluttersdk
-export PATH="/home/kyriakossdr/flutter/bin:$PATH"
-source <(kubectl completion bash)
-
-# nexus
-export NEXUS_ROOT="/home/kyriakossdr/nexus"
+# Completions for kubectl, terraform, etc. load on demand from bash-completion.
