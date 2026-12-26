@@ -59,7 +59,8 @@ HISTCONTROL=ignoreboth:erasedups        # no duplicates, no lines starting with 
 shopt -s histappend                     # panes append to the history instead of overwriting it
 
 # --- prompt ---
-starship_precmd_user_func="history -a"  # save each command right away (runs before every prompt)
+_save_history() { history -a; }        # save each command right away (runs before every prompt)
+starship_precmd_user_func=_save_history
 eval "$(starship init bash)"
 
 # Completions for kubectl, terraform, etc. load on demand from bash-completion.
