@@ -1,0 +1,62 @@
+format = """
+$username\
+$hostname\
+$directory\
+$git_branch\
+$git_state\
+$git_status\
+$cmd_duration\
+$line_break\
+$python\
+$character"""
+
+# ~/.config/starship.toml
+scan_timeout = 1000  # increase from default 30ms
+
+[directory]
+style = "bold #abb2bf"
+
+[character]
+success_symbol = "[❯](purple)"
+error_symbol = "[❯](red)"
+vimcmd_symbol = "[❮](#abb2bf)"
+
+[git_branch]
+format = "[$branch]($style)"
+style = "#7f848e"
+
+[git_status]
+format = "   ($ahead_behind$stashed)($style)"
+style = "#7f848e"
+conflicted = "!"
+untracked = "?"
+modified = "~"
+staged = "+"
+renamed = ">"
+deleted = "x"
+stashed = "≡"
+
+[git_state]
+format = '\([$state( $progress_current/$progress_total)]($style)\) '
+style = "#7f848e"
+
+[cmd_duration]
+format = "[$duration]($style) "
+style = "#7f848e"
+
+[python]
+format = "[$virtualenv]($style) "
+style = "#7f848e"
+
+
+
+# Only shown over SSH (or as root)
+[username]
+format = "[$user]($style)@"
+style_user = "#7f848e"
+style_root = "bold red"
+
+[hostname]
+format = "[$hostname]($style) "
+style = "bold #d55fde"
+ssh_symbol = ""
