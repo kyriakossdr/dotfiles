@@ -8,11 +8,16 @@
     "modules-center": ["clock"],
     "modules-right": ["tray", "pulseaudio", "hyprland/language", "network", "cpu", "memory"],
 
+    "hyprland/workspaces": {
+        "format": "{name}",
+        "on-click": "activate"
+    },
+
     "hyprland/language": {
       "format": "{}",
       "format-en": "EN",
       "format-gr": "GR",
-      "keyboard-name": "keychron-keychron-k2-pro"
+      "keyboard-name": "keychron-keychron-receiver-keyboard"
     },
 
     "hyprland/window": {
@@ -27,10 +32,29 @@
     },
 
     "clock": {
-        "timezone": "Europe/Athens",
-        "format": "{:%a %b %d  %I:%M %p}",
-        "tooltip-format": "<big>{:%Y %B}</big>\n<tt><small>{calendar}</small></tt>",
-        "format-alt": "{:%Y-%m-%d}"
+      "timezone": "Europe/Athens",
+      "format": "{:%a %b %d  %I:%M %p}",
+      "tooltip-format": "<span size='11pt'><tt>{calendar}</tt></span>",
+      "format-alt": "{:%Y-%m-%d}",
+      "calendar": {
+        "mode": "month",
+        "weeks-pos": "right",
+        "on-scroll": 1,
+        "on-click-right": "mode",
+        "format": {
+          "months": "<span size='11pt'><b>{}</b></span>",
+          "days": "<span size='11pt'>{}</span>",
+          "weeks": "<span size='9pt' color='#99ffdd'>W{}</span>",
+          "weekdays": "<span size='10pt' color='#ffcc66'><b>{}</b></span>",
+          "today": "<span size='11pt' color='#ff6699'><b><u>{}</u></b></span>"
+        }
+      },
+      "actions": {
+        "on-click-middle": "shift_reset",
+        "on-click-right": "mode",
+        "on-scroll-up": "shift_down",
+        "on-scroll-down": "shift_up"
+      }
     },
 
     "cpu": {
@@ -57,6 +81,7 @@
     "pulseaudio": {
         "scroll-step": 5,
         "format": "{volume}%",
-        "on-click": "pavucontrol"
+        "on-click": "pwvucontrol",
+        "on-click-right": "easyeffects"
     }
 }

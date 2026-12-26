@@ -7,32 +7,25 @@
 ---- MONITORS ----
 ------------------
 -- See https://wiki.hypr.land/Configuring/Basics/Monitors/
--- hl.monitor({ output = "DP-4", mode = "3440x1440@99", position = "0x0", scale = 1 })
--- hl.monitor({ output = "DP-5", mode = "2560x1440@179", position = "0x1440", scale = 1 })
--- hl.monitor({ output = "HDMI-A-3", mode = "1920x1080@60", position = "-1920x1080", scale = 1 })
+hl.monitor({ output = "DP-4", mode = "3440x1440@99", position = "0x0", scale = 1 })
+hl.monitor({ output = "DP-5", mode = "2560x1440@179", position = "0x1440", scale = 1 })
 -- Fallback: any newly plugged display gets auto-configured instead of staying black
 hl.monitor({ output = "", mode = "preferred", position = "auto", scale = "auto" })
 
--- Workspace -> monitor bindings
--- hl.workspace_rule({ workspace = 1, monitor = "DP-5", default = true })
--- hl.workspace_rule({ workspace = 2, monitor = "DP-5" })
--- hl.workspace_rule({ workspace = 3, monitor = "DP-5" })
--- hl.workspace_rule({ workspace = 4, monitor = "DP-5" })
--- hl.workspace_rule({ workspace = 5, monitor = "HDMI-A-3" })
--- hl.workspace_rule({ workspace = 6, monitor = "HDMI-A-3" })
--- hl.workspace_rule({ workspace = 7, monitor = "HDMI-A-3" })
--- hl.workspace_rule({ workspace = 8, monitor = "DP-4" })
+local layout = {
+	{ monitor = "DP-5", workspaces = { 1, 2, 3, 4, 5, 6, 7 } },
+	{ monitor = "DP-4", workspaces = { 8, 9, 10 } },
+}
 
--- DUAL MONITOR SETUP
-hl.monitor({ output = "DP-4", mode = "2560x1440@179", position = "0x1440", scale = 1 })
-hl.monitor({ output = "HDMI-A-2", mode = "1920x1080@60", position = "-1920x1080", scale = 1 })
-hl.workspace_rule({ workspace = 1, monitor = "DP-4", default = true })
-hl.workspace_rule({ workspace = 2, monitor = "DP-4" })
-hl.workspace_rule({ workspace = 3, monitor = "DP-4" })
-hl.workspace_rule({ workspace = 4, monitor = "DP-4" })
-hl.workspace_rule({ workspace = 5, monitor = "HDMI-A-2" })
-hl.workspace_rule({ workspace = 6, monitor = "HDMI-A-2" })
-hl.workspace_rule({ workspace = 7, monitor = "HDMI-A-2" })
+for _, group in ipairs(layout) do
+	for idx, ws in ipairs(group.workspaces) do
+		hl.workspace_rule({
+			workspace = tostring(ws),
+			monitor = group.monitor,
+			default = (idx == 1),
+		})
+	end
+end
 
 ---------------------
 ---- MY PROGRAMS ----
@@ -51,8 +44,8 @@ hl.on("hyprland.start", function()
 	hl.exec_cmd("discord")
 	hl.exec_cmd("kitty")
 	hl.exec_cmd("hypridle")
+	hl.exec_cmd("/usr/lib/hyprpolkitagent/hyprpolkitagent")
 	hl.exec_cmd("nm-applet")
-	hl.exec_cmd("blueman-applet")
 end)
 
 -------------------------------
@@ -160,10 +153,10 @@ hl.config({
 		kb_layout = "us, gr",
 		kb_variant = "",
 		kb_model = "",
-		kb_options = "grp:ctrl_space_toggle",
+		kb_options = "grp:caps_toggle", -- Caps Lock switches US/GR (Alt+Shift freed for screenshot binds)
 		kb_rules = "",
 		follow_mouse = 1,
-		sensitivity = -0.4, -- -1.0 - 1.0, 0 means no modification
+		sensitivity = 0.5, -- -1.0 - 1.0, 0 means no modification
 		touchpad = {
 			natural_scroll = false,
 		},
@@ -187,6 +180,10 @@ hl.device({
 	repeat_rate = 50,
 	repeat_delay = 200,
 	middle_button_emulation = false,
+})
+hl.device({
+	name = "wacom-one-by-wacom-s-pen",
+	output = "DP-5",
 })
 
 ---------------------
@@ -284,22 +281,7 @@ hl.window_rule({
 })
 
 -- App placement (your intentional workspace assignments)
-hl.window_rule({ name = "easyeffects-ws6", match = { title = "^(Easy Effects)$" }, workspace = "6 silent" })
-hl.window_rule({ name = "discord-updater-ws5", match = { title = "^(Discord Updater)$" }, workspace = "5 silent" })
-hl.window_rule({ name = "discord-ws5", match = { title = "^(Discord)$" }, workspace = "5 silent" })
+hl.window_rule({ name = "easyeffects-ws6", match = { title = "^(Easy Effects)$" }, workspace = "10 silent" })
+hl.window_rule({ name = "discord-updater-ws5", match = { title = "^(Discord Updater)$" }, workspace = "9 silent" })
+hl.window_rule({ name = "discord-ws5", match = { title = "^(Discord)$" }, workspace = "9 silent" })
 hl.window_rule({ name = "kitty-ws2", match = { class = "^(kitty)$" }, workspace = "2 silent" })
-
--- Rusty's Retirement game overlay
-hl.window_rule({
-	name = "rusty-retirement",
-	match = { title = "Rusty's Retirement" },
-
-	-- float = true,
-	-- pin = true, -- shows on all workspaces; delete to keep it on one
-
-	size = "monitor_w 296", -- full width, 350px tall (monitor_w = 100%)
-
-	no_blur = true,
-	no_shadow = true,
-	opacity = "1 override",
-})

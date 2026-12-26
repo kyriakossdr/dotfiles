@@ -2,26 +2,59 @@ onboarding = false
 
 [theme]
 name = "terminal"
+auto_switch = false
 
 [keys]
+# Every letter binding also lists the key it produces on the Greek layout, so shortcuts
+# work without switching to US (e.g. the S key types σ, H types η). Keys marked "default"
+# are herdr's own defaults, repeated here only to add the Greek letter.
 prefix = "ctrl+s"
-goto = "prefix+s"
-settings = "prefix+g"
+goto = ["prefix+s", "prefix+σ"]
+settings = ["prefix+g", "prefix+γ"]
+detach = ["prefix+q", "prefix+;"]                         # default (Q types ; on Greek)
+reload_config = ["prefix+shift+r", "prefix+shift+ρ"]      # default
+open_notification_target = ["prefix+o", "prefix+ο"]       # default
+workspace_picker = ["prefix+w", "prefix+ς"]               # default
 
 # workspaces
 previous_workspace = "prefix+("
 next_workspace = "prefix+)"
 switch_workspace = "prefix+shift+1..9"
-navigate_workspace_up = "k"
-navigate_workspace_down = "j"
+new_workspace = ["prefix+shift+n", "prefix+shift+ν"]      # default
+rename_workspace = ["prefix+shift+w", "prefix+shift+ς"]   # default
+close_workspace = ["prefix+shift+d", "prefix+shift+δ"]    # default
+navigate_workspace_up = ["k", "κ"]
+navigate_workspace_down = ["j", "ξ"]
+
+# tabs (default)
+new_tab = ["prefix+c", "prefix+ψ"]
+rename_tab = ["prefix+shift+t", "prefix+shift+τ"]
+previous_tab = ["prefix+p", "prefix+π"]
+next_tab = ["prefix+n", "prefix+ν"]
+close_tab = ["prefix+shift+x", "prefix+shift+χ"]
+
+# panes (default)
+rename_pane = ["prefix+shift+p", "prefix+shift+π"]
+edit_scrollback = ["prefix+e", "prefix+ε"]
+focus_pane_left = ["prefix+h", "prefix+η"]
+focus_pane_down = ["prefix+j", "prefix+ξ"]
+focus_pane_up = ["prefix+k", "prefix+κ"]
+focus_pane_right = ["prefix+l", "prefix+λ"]
+split_vertical = ["prefix+v", "prefix+ω"]
+close_pane = ["prefix+x", "prefix+χ"]
+zoom = ["prefix+z", "prefix+ζ"]
+resize_mode = ["prefix+r", "prefix+ρ"]
+toggle_sidebar = ["prefix+b", "prefix+β"]
+navigate_pane_left = ["h", "η"]
+navigate_pane_right = ["l", "λ"]
 
 # agents
 focus_agent = "prefix+alt+1..9"
 
 # worktrees
-new_worktree = "prefix+shift+g"
-open_worktree = "prefix+shift+o"
-remove_worktree = "prefix+shift+e"
+new_worktree = ["prefix+shift+g", "prefix+shift+γ"]
+open_worktree = ["prefix+shift+o", "prefix+shift+ο"]
+remove_worktree = ["prefix+shift+e", "prefix+shift+ε"]
 
 [terminal]
 new_cwd = "follow"
@@ -29,13 +62,31 @@ new_cwd = "follow"
 [ui]
 show_agent_labels_on_pane_borders = true
 sidebar_collapsed_mode = "hidden"
-prompt_new_tab_name = false 
+prompt_new_tab_name = false
+status_indicators = "symbols"
 
 [ui.toast]
+# off: Claude Code's own toasts (~/.claude/statusline/toast.sh) replace herdr's, which can't show custom info.
+# Restore: delivery = "system"  (backup: config.toml.before-claude-toasts)
 delivery = "off"
 
-[ui.sidebar.spaces]
-row_gap = 1
+[ui.sound]
+enabled = false
 
-[ui.sidebar.agents]
-row_gap = 1
+# Minimal OneDark Dark: grays + purple accent + red for errors
+[theme.custom]
+accent = "#d55fde"
+panel_bg = "reset"
+sidebar_bg = "#000000"
+active_row_bg = "#16191d"
+selection_bg = "#282c34"
+surface0 = "#16191d"
+surface1 = "#282c34"
+overlay0 = "#434852"
+overlay1 = "#7f848e"
+text = "#abb2bf"
+subtext0 = "#7f848e"
+red = "#ef596f"
+green = "#9da5b4"
+yellow = "#d55fde"
+blue = "#7f848e"

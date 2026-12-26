@@ -12,22 +12,21 @@ font-thicken = true
 adjust-cell-height = 40%
 
 # Background and foreground
-background-opacity = 0.9
-background = #0a0a0a
-#background = #1e1e1e
-foreground = #dcdcdc
+background-opacity = 0.95
+background = #000000
+foreground = #abb2bf
 
 # Selection colors
-selection-foreground = #0a0a0a
-selection-background = #dcdcdc
+selection-foreground = #abb2bf
+selection-background = #434852
 
 mouse-hide-while-typing = true
 copy-on-select = clipboard
 window-padding-balance = true
 
 # Cursor
-cursor-color = #dcdcdc
-cursor-text = #0a0a0a
+cursor-color = #d55fde
+cursor-text = #000000
 cursor-style = block
 cursor-style-blink = false
 
@@ -41,21 +40,20 @@ macos-option-as-alt = left
 macos-titlebar-style = transparent
 
 
-# Color palette (monochrome)
-palette = 0=#1a1a1a
-palette = 1=#444444
-palette = 2=#606060
-palette = 3=#707070
-palette = 4=#888888
-palette = 5=#a0a0a0
-palette = 6=#bfbfbf
-palette = 7=#dcdcdc
-palette = 8=#2a2a2a
-palette = 9=#4d4d4d
-palette = 10=#666666
-palette = 11=#777777
-palette = 12=#999999
-palette = 13=#b0b0b0
-palette = 14=#cccccc
-palette = 15=#ffffff
-
+# Color palette (OneDark Dark, minimal: grays + purple accent + red for errors)
+palette = 0=#000000
+palette = 1=#ef596f
+palette = 2=#7f848e
+palette = 3=#9da5b4
+palette = 4=#d55fde
+palette = 5=#d55fde
+palette = 6=#8b929e
+palette = 7=#abb2bf
+palette = 8=#434852
+palette = 9=#f38897
+palette = 10=#9da5b4
+palette = 11=#c8cdd5
+palette = 12=#e089e7
+palette = 13=#e089e7
+palette = 14=#b6bdca
+palette = 15=#c8cdd5
