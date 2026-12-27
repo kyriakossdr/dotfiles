@@ -2,3 +2,6 @@
 *.sock
 *.before-*
 *.bak
+
+# brand assets kept locally, not redistributed
+claude/.claude/statusline/icons/
