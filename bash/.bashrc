@@ -5,10 +5,6 @@
 # If not running interactively, don't do anything
 [[ $- != *i* ]] && return
 
-# A session started before ~/.bash_profile was loaded lacks its environment: load it
-# (it sources this file again), then stop here so nothing runs twice.
-if [[ -z $BASH_PROFILE_LOADED ]]; then . ~/.bash_profile; return; fi
-
 # --- aliases ---
 alias bye='shutdown now'
 

@@ -11,6 +11,5 @@ for p in "$HOME/flutter/bin" "$PNPM_HOME" "$HOME/.opencode/bin" "$HOME/.local/bi
   case ":$PATH:" in *":$p:"*) ;; *) PATH="$p:$PATH" ;; esac
 done
 export PATH
-export BASH_PROFILE_LOADED=1
 
 [[ -f ~/.bashrc ]] && . ~/.bashrc
