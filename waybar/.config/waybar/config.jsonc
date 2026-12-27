@@ -34,19 +34,20 @@
     "clock": {
       "timezone": "Europe/Athens",
       "format": "{:%a %b %d  %I:%M %p}",
-      "tooltip-format": "<span size='11pt'><tt>{calendar}</tt></span>",
+      "tooltip-format": "<tt><span size='11pt'>{calendar}</span></tt>",
       "format-alt": "{:%Y-%m-%d}",
       "calendar": {
         "mode": "month",
         "weeks-pos": "right",
         "on-scroll": 1,
         "on-click-right": "mode",
+        // One size for every part: mixed sizes break the monospace columns.
         "format": {
-          "months": "<span size='11pt'><b>{}</b></span>",
-          "days": "<span size='11pt'>{}</span>",
-          "weeks": "<span size='9pt' color='#99ffdd'>W{}</span>",
-          "weekdays": "<span size='10pt' color='#ffcc66'><b>{}</b></span>",
-          "today": "<span size='11pt' color='#ff6699'><b><u>{}</u></b></span>"
+          "months": "<span color='#dcdcdc'><b>{}</b></span>",
+          "days": "<span color='#a0a0a0'>{}</span>",
+          "weeks": "<span color='#606060'>W{}</span>",
+          "weekdays": "<span color='#888888'>{}</span>",
+          "today": "<span color='#ffffff'><b><u>{}</u></b></span>"
         }
       },
       "actions": {
