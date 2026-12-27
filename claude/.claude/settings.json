@@ -41,12 +41,23 @@
     "command": "bash '/home/kyriakossdr/.claude/statusline/statusline.sh'",
     "padding": 0
   },
+  "extraKnownMarketplaces": {
+    "dotfiles": {
+      "source": {
+        "source": "directory",
+        "path": "/home/kyriakossdr/dotfiles/claude-mods"
+      }
+    }
+  },
+  "viewMode": "focus",
+  "spinnerTipsEnabled": false,
   "modelSettings": {
     "claude-opus-5-5": {
       "autoCompactWindow": 300000
     }
   },
   "awaySummaryEnabled": false,
+  "tui": "fullscreen",
   "voice": {
     "enabled": true,
     "mode": "hold"
@@ -54,6 +65,7 @@
   "theme": "custom:mono",
   "autoCompactEnabled": true,
   "voiceEnabled": true,
-  "tui": "fullscreen",
-  "viewMode": "focus"
+  "enabledPlugins": {
+    "chat-bubbles@dotfiles": true
+  }
 }
