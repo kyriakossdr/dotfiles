@@ -3,6 +3,7 @@
   "outputStyle": "Plain Greek",
   "attribution": {
     "commit": "",
+    "pr": "",
     "sessionUrl": false
   },
   "hooks": {
