@@ -28,9 +28,9 @@ From the user's repos:
     chore: stop tracking generated ui files
     feat(traefik): scope routers to SERVER_NAME host
 
-If the repo has its own rule (CLAUDE.md, CONTRIBUTING, commitlint) or its history
-clearly follows another format, use that one, still without a description unless the
-rule requires it.
+Use this format even where the repo's history looks different. Only a written rule
+(CLAUDE.md, CONTRIBUTING) or a check that rejects the message (commitlint, a hook)
+comes before it, still without a description unless the rule requires one.
 
 ## Author
 
